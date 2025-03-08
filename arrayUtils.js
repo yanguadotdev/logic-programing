@@ -1,7 +1,7 @@
 (() => {
   const array = [
-    4, 5, 1, 9,
-    7, 4, 2, 10,
+    4, 5, 10, 9,
+    7, 4, 22, 10,
     12, 30, 18, 22
   ]
 
@@ -9,5 +9,252 @@
   // Seleccionar un valor aleatorio dentro de un array
   const randomValue = array[Math.floor(Math.random() * array.length)]
   console.log({ randomValue })
+
+  console.table(array)
+  console.log('Lista barejeada')
+  const shuffledArray = [...array].sort(() => Math.random() - .5)
+  console.table(shuffledArray)
+
+
+
+
+  // Eliminar elementos duplicados dentro de un array
+  function removeDuplicates(arr) {
+    const withoutDuplicates = new Set(arr)
+    return Array.from(withoutDuplicates)
+  }
+
+  console.log(removeDuplicates([1, 2, 3, 3, 4, 4, 5, 6, 6, 7, 8, 8, 9]))
+
+
+  
+  function flattenArray(arr) {
+    const flat = []
+    for (let item of arr) {
+      if (Array.isArray(item)) {
+        flat.push(...flattenArray(item))
+      } else {
+        flat.push(item)
+      }
+    }
+
+    return flat
+  }
+
+  console.log('flatten array: ', flattenArray(
+    [4, 5, 12, 1, 45, [4, 22, 5, [3, 3, 12, 44, 10], 18], 96, 10]
+  ))
+
+  // Esta función recorre una matriz en zigzag por columnas, de abajo hacia arriba
+  // empezando desde la última columna. Por ejemplo, para una matriz 3x4:
+  // [1,  2,  3,  4]
+  // [5,  6,  7,  8]
+  // [9, 10, 11, 12]
+  // El recorrido sería: 12 8 4 3 7 11 10 6 2 1 5 9
+  function columnTraverse(matrix, { fromBottom = true } = {}) {
+    const output = []
+    const rows = matrix.length
+    const cols = matrix[0].length
+    let direction = fromBottom ? 'up' : 'down'
+    let row = fromBottom ? rows - 1 : 0
+    let col = fromBottom ? cols - 1 : 0
+
+    for (let i = 0; i < rows * cols; i++) {
+      output.push(matrix[row][col])
+
+      if (direction === 'up') {
+        if (row - 1 < 0) {
+          direction = 'down'
+          col = fromBottom ? col - 1 : col + 1
+        } else {
+          row -= 1
+        }
+      } else {
+        if (row + 1 === rows) {
+          direction = 'up'
+          col = fromBottom ? col - 1 : col + 1
+        } else {
+          row += 1
+        }
+      }
+    }
+
+    return output
+  }
+  const matrix = [
+    [1, 2, 3, 4],
+    [5, 6, 7, 8],
+    [9, 10, 11, 12]
+  ];
+  const result = columnTraverse(matrix);
+  console.log('first traverse zigzag from bottom-right: ', result.join(" "));
+  console.log('second traverse from top-left: ', columnTraverse(matrix, { fromBottom: false }).join(' '))
+
 })();
 
+
+(() => {
+  // Esta función recorre una matriz por filas hroizontalmente, de abajo hacia arriba
+  // empezando desde la última columna de la ultima fila.
+  //
+  // Por ejemplo, para una matriz 3x4:
+  // 1,  2,  3,  4
+  // 5,  6,  7,  8
+  // 9, 10, 11, 12
+  //
+  // El recorrido sería: 12 11 10 9 8 7 6 5 4 3 2 1
+  function reverseTraverse(matrix) {
+    const rows = matrix.length;
+    const cols = matrix[0].length;
+    const output = [];
+    let index = 0;
+
+    for (let row = rows - 1; row >= 0; row--) {
+      for (let col = cols - 1; col >= 0; col--) {
+        output[index++] = matrix[row][col];
+      }
+    }
+    return output;
+  }
+
+  const matrix = [
+    [1, 2, 3, 4],
+    [5, 6, 7, 8],
+    [9, 10, 11, 12]
+  ];
+
+  const result = reverseTraverse(matrix); // 12 11 10 9 8 7 6 5 4 3 2 1
+  console.log('reverse-traverse: ', result.join(" "));
+
+
+
+  function reverseZigZagTraverse(matrix) {
+    const rows = matrix.length;
+    const cols = matrix[0].length;
+    const output = [];
+    let col = cols - 1
+    let direction = 'left'
+    let index = 0;
+
+    for (let row = rows - 1; row >= 0; row--) {
+      for (let j = 0; j < cols; j++) {
+        output[index++] = matrix[row][col];
+        if (direction === 'left') {
+          if (col - 1 < 0) {
+            direction = 'right'
+          } else {
+            col -= 1
+          }
+        } else {
+          if (col + 1 === cols) {
+            direction = 'left'
+          } else {
+            col += 1
+          }
+        }
+      }
+    }
+    return output;
+  }
+
+  const zigzagResult = reverseZigZagTraverse(matrix); // 12 11 10 9 5 6 7 8 4 3 2 1
+  console.log('reverse-traverse-zigzag: ', zigzagResult.join(" "));
+});
+
+
+
+(() => {
+  // Esta función rota una matriz en 90 grados en sentido antihorario.
+  //
+  // Por ejemplo, para una matriz 3x4:
+  // 1, 2, 3,
+  // 4, 5, 6,
+  // 7, 8, 9
+  //
+  // La matriz rotada sería:
+  // 1 4 7
+  // 2 5 8
+  // 3 6 9
+  //
+  // La función utiliza la técnica de transposición de matrices para realizar la rotación.
+  // Primero transponemos la matriz original, luego la invertimos horizontalmente.
+  function transposeMatrix(matrix) {
+    const rows = matrix.length
+    const cols = matrix[0].length
+
+    const result = []
+
+    for (let i = 0; i < cols; i++) {
+      result.push([])
+      for (let row = 0; row < rows; row++) {
+        result[i].push(matrix[row][i])
+      }
+    }
+
+    return result
+  }
+
+  let originalMatrix = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9]
+  ];
+
+  const transformedMatrix = transposeMatrix(originalMatrix)
+  console.log('transpoed matrix: ')
+  for (let row of transformedMatrix) {
+    console.log(row.join(' '))
+  }
+})();
+
+
+
+(() => {
+  // Esta función refleja una matriz sobre su diagonal secundaria que va desde su esquina
+  // superior derecha hasta su esquina inferior izquierda.
+  //
+  // Por ejemplo, para una matriz 4x4:
+  // [1,  2,  3,  4]
+  // [5,  6,  7,  8]
+  // [9, 10, 11, 12]
+  // [13, 14, 15, 16]
+  //
+  // La matriz refleccionada sería:
+  // [16,  12,  8, 4]
+  // [15,  11, 7, 3]
+  // [14,  10, 6, 2]
+  // [13, 9, 5, 1]
+  //
+  function reflectOverDiagonal(matrix) {
+    const size = matrix.length
+    let col = size - 1
+    let row = size - 1
+    const result = []
+
+    for (let i = 0; i < size; i++) {
+      result.push([])
+      for (let j = 0; j < size; j++) {
+        result[i].push(matrix[row - j][col - i])
+      }
+    }
+
+    return result
+  }
+
+
+
+  let squareMatrix = [
+    [1, 2, 3, 7],
+    [4, 5, 6, 3],
+    [7, 8, 9, 1],
+    [12, 10, 22, 15]
+  ]
+
+  const reflectFromMatrix = reflectOverDiagonal(squareMatrix)
+
+  console.log('reflect matrix: ')
+  for (let row of reflectFromMatrix) {
+    console.log(row.join(' '))
+  }
+
+})()
