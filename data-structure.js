@@ -66,7 +66,8 @@ class Estructure {
 });
 
 
-// LinkedList
+// LinkedList 
+// Es una estructura de datos que consiste en una secuencia de nodos enlazados, donde cada nodo contiene un elemento de datos y una referencia al siguiente nodo en la secuencia. Los nodos enlazados se organizan en una dirección, lo que significa que cada nodo solo conoce su siguiente nodo en la secuencia.
 (() => {
   class Node {
     constructor(data) {
@@ -82,6 +83,11 @@ class Estructure {
       this.size = 0
     }
 
+    isEmpty() {
+      return this.size === 0
+    }
+
+    // Add a new node at the end of the linked list
     add(item) {
       const node = new Node(item)
       if (this.head === null) {
@@ -152,12 +158,13 @@ class Estructure {
       return value
     }
 
+    // Reverse the linked list
     reverse() {
       let prev = null
       let current = this.head
 
       while (current) {
-        let next = current.ref
+        let next = current.ref // Guardar referencia al siguiente nodo
         current.ref = prev
         prev = current
         current = next
@@ -218,6 +225,8 @@ class Estructure {
   }
 
 
+  // DoubleLinkedList
+  // es una estructura de datos que consiste en una secuencia de nodos enlazados, donde cada nodo contiene un elemento de datos y dos referencias, una a su nodo anterior y otra a su nodo siguiente. Los nodos enlazados se organizan en una dirección, lo que significa que cada nodo solo conoce su siguiente nodo en la secuencia.
   class DoubleLinkedlist {
     constructor() {
       this.head = null
@@ -240,6 +249,17 @@ class Estructure {
       this.size++
     }
 
+    get(value) {
+      value = value.toLowerCase()
+      let current = this.head
+      while (current) {
+        if (current.item.toLowerCase() === value) return current
+        current = current.ref
+      }
+
+      return null
+    }
+
     look() {
       let current = this.head
 
@@ -257,7 +277,8 @@ class Estructure {
   countries.add('Canada')
 
   countries.look()
-});
+  console.log(countries.get('mexico'))
+})();
 
 
 // Creando la estructra datos Arbol Binario
@@ -306,7 +327,8 @@ class Estructure {
 
 
 
-  // BinaryTree
+  // BinarySearchTree BST
+  // En un árbol binario, cada nodo tiene un valor y dos referencias, una a su hijo izquierdo y otra a su hijo derecho. El nodo superior del árbol se llama la raíz, y los nodos que no tienen hijos se llaman nodos hoja.
   class BinaryTree {
     constructor() {
       this.root = null // Root node
@@ -545,3 +567,5 @@ class Estructure {
   console.log(JSON.stringify(toObject(tree.root), null, 2));
 
 });
+
+
