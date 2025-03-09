@@ -27,7 +27,7 @@
   console.log(removeDuplicates([1, 2, 3, 3, 4, 4, 5, 6, 6, 7, 8, 8, 9]))
 
 
-  
+
   function flattenArray(arr) {
     const flat = []
     for (let item of arr) {
@@ -90,7 +90,7 @@
   console.log('first traverse zigzag from bottom-right: ', result.join(" "));
   console.log('second traverse from top-left: ', columnTraverse(matrix, { fromBottom: false }).join(' '))
 
-})();
+});
 
 
 (() => {
@@ -257,4 +257,61 @@
     console.log(row.join(' '))
   }
 
-})()
+})();
+
+
+
+(() => {
+  // find valid positions for placing new pieces on a chessboard
+
+
+  function evaluateMove(board, row, col) {
+    // The first way to do it
+    return (
+      board[row][col] === 'E' &&
+      (
+        row > 0 && board[row - 1][col] === 'E' ||
+        row < board.length - 1 && board[row + 1][col] === 'E' ||
+        col > 0 && board[row][col - 1] === 'E' ||
+        col < board[0].length - 1 && board[row][col + 1] === 'E'
+      )
+    )
+
+
+    // Another way to do it
+    if (board[row][col] !== 'E') {
+      return false
+    }
+    // directions: top - right - bottom - left
+    const directions = [[-1, 0], [0, 1], [1, 0], [0, -1]]
+    for (let [dx, dy] of directions) {
+      let newRow = row + dx
+      let newCol = col + dy
+      if (
+        newRow >= 0 && newRow < board.length &&
+        newCol >= 0 && newCol < board[0].length &&
+        board[newRow][newCol] === 'E'
+      ) {
+        return true
+      }
+    }
+    return false
+  }
+
+  const board = [
+    ['P', 'E', 'E', 'P'],
+    ['E', 'P', 'E', 'P'],
+    ['P', 'E', 'P', 'P'],
+    ['P', 'E', 'P', 'E']
+  ];
+
+  // const positions = board.map((row, i) => row.map((col, j) => [i, j])) 
+  console.log('valid positions')
+  for (let i = 0; i < board.length; i++) {
+    for (let j = 0; j < board[i].length; j++) {
+      if (evaluateMove(board, i, j)) {
+        console.log(`position row: ${i} - col: ${j}`)
+      }
+    }
+  }
+})();
