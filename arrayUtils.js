@@ -128,6 +128,7 @@
 
 
 
+
   function reverseZigZagTraverse(matrix) {
     const rows = matrix.length;
     const cols = matrix[0].length;
@@ -205,9 +206,27 @@
   for (let row of transformedMatrix) {
     console.log(row.join(' '))
   }
-})();
+});
 
+(() => {
+  const testMatrix = [
+    [1, 2, 3, 4],
+    [5, 6, 7, 8],
+    [9, 10, 11, 12],
+    [13, 14, 15, 16]
+  ];
 
+  console.log("Original Matrix:");
+  console.table(testMatrix);
+
+  const transposed = transposeMatrix(testMatrix);
+  console.log("\nTransposed Matrix:");
+  console.table(transposed);
+
+  const reflected = reflectOverDiagonal(testMatrix);
+  console.log("\nReflected Over Secondary Diagonal:");
+  console.table(reflected);
+});
 
 (() => {
   // Esta función refleja una matriz sobre su diagonal secundaria que va desde su esquina
@@ -257,13 +276,12 @@
     console.log(row.join(' '))
   }
 
-})();
+});
 
 
 
 (() => {
   // find valid positions for placing new pieces on a chessboard
-
 
   function evaluateMove(board, row, col) {
     // The first way to do it
@@ -314,4 +332,111 @@
       }
     }
   }
+});
+
+
+(() => {
+  // Find the highest altitude in a grid
+  function findPeakAltitude(grid, startRow, startCol) {
+    let rows = grid.length;
+    let cols = grid[0].length;
+    let altitude = grid[startRow][startCol];
+    let directions = [[-1, 0], [0, 1], [1, 0], [0, -1], [-1, -1], [1, 1]];
+
+    for (let dir of directions) {
+      let newRow = startRow + dir[0];
+      let newCol = startCol + dir[1];
+      if (newRow >= 0 && newRow < rows && newCol >= 0 && newCol < cols && grid[newRow][newCol] > altitude) {
+        altitude = grid[newRow][newCol];
+      }
+    }
+    return altitude;
+  }
+
+  const mountain = [
+    [1, 2, 3],
+    [2, 5, 7],
+    [4, 6, 9]
+  ];
+
+  console.log('find peak altitude 1-0: ', findPeakAltitude(mountain, 1, 0)); // 6
+  console.log('find peak altitude 1-1: ', findPeakAltitude(mountain, 1, 1)); // 9
+  console.log('find peak altitude 1-2: ', findPeakAltitude(mountain, 1, 2)); // 9
+  console.log('find peak altitude 0-2: ', findPeakAltitude(mountain, 0, 2)); // 7
+});
+
+(() => {
+
+  // Find the path of highest altitudes in a grid
+  function pathTraverse(grid, startRow, startCol) {
+    const rows = grid.length
+    const cols = grid[0].length
+    const directions = [
+      [-1, 0], [1, 0], [0, -1], [0, 1]
+    ]
+
+    const path = [[startRow, startCol]]
+
+    let currMax = grid[startRow][startCol]
+
+    while (true) {
+      let nextRow = -1, nextCol = -1
+
+      for (let [dx, dy] of directions) {
+        let newRow = startRow + dx
+        let newCol = startCol + dy
+
+        if (newRow < 0 || newRow >= rows || newCol < 0 || newCol >= cols) continue
+        if (grid[newRow][newCol] > currMax) {
+          nextRow = newRow
+          nextCol = newCol
+          currMax = grid[newRow][newCol]
+        }
+      }
+
+      if (currMax <= grid[startRow][startCol]) break
+
+      startRow = nextRow
+      startCol = nextCol
+      path.push([nextRow, nextCol])
+    }
+
+    return path;
+  }
+
+  const mountain = [
+    [1, 2, 30],
+    [4, 5, 6],
+    [7, 8, 9]
+  ]
+
+  const result = pathTraverse(mountain, 0, 0)
+  console.log(result.join(' - '))
+})
+
+(() => {
+  console.log("\n=== Array Manipulation Tests ===");
+  
+  // Test flatten array
+  const nestedArray = [1, [2, 3, [4, 5]], 6, [7, [8, 9]]];
+  console.log("\nFlatten Array Test:");
+  console.log("Original:", nestedArray);
+  console.log("Flattened:", flattenArray(nestedArray));
+
+  // Test remove duplicates
+  const arrayWithDuplicates = [1, 2, 2, 3, 3, 3, 4, 5, 5];
+  console.log("\nRemove Duplicates Test:");
+  console.log("Original:", arrayWithDuplicates);
+  console.log("Without duplicates:", removeDuplicates(arrayWithDuplicates));
+
+  // Test column traverse
+  const traverseMatrix = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9]
+  ];
+  console.log("\nColumn Traverse Test:");
+  console.table(traverseMatrix);
+  console.log("From bottom-right:", columnTraverse(traverseMatrix).join(" "));
+  console.log("From top-left:", columnTraverse(traverseMatrix, { fromBottom: false }).join(" "));
 })();

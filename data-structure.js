@@ -165,9 +165,9 @@ class Estructure {
 
       while (current) {
         let next = current.ref // Guardar referencia al siguiente nodo
-        current.ref = prev
-        prev = current
-        current = next
+        current.ref = prev // Invertir la dirección de la referencia
+        prev = current // Mover el puntero prev al siguiente nodo
+        current = next // Mover el puntero current al siguiente nodo
       }
 
       this.head = prev
@@ -216,6 +216,8 @@ class Estructure {
 
 // DoubleLinkedlist
 (() => {
+  // Node
+  // es un elemento de la lista doblemente enlazada que contiene un valor y dos referencias, una a su nodo anterior y otra a su nodo siguiente.
   class Node {
     constructor(data) {
       this.item = data
@@ -283,13 +285,14 @@ class Estructure {
 
 // Creando la estructra datos Arbol Binario
 (() => {
-  // Class Node 
+  // TreeNode
+  // es un elemento del árbol binario que contiene un valor y dos referencias, una a su hijo izquierdo y otra a su hijo derecho.
   class TreeNode {
     constructor(data, parent = null) {
       this.data = data
       this.left = null
       this.right = null
-      this.parent = parent
+      this.parent = parent // Referencia al padre del nodo
     }
 
     isRoot() {
@@ -342,16 +345,17 @@ class Estructure {
         return
       }
 
+      // Insertar un nuevo nodo en el árbol
       let current = this.root
       while (true) {
-        if (data < current.data) {
+        if (data < current.data) { // Si el valor es menor, ir a la izquierda
           if (!current.left) {
             current.left = new TreeNode(data, current)
             break
           }
           current = current.left
-
-        } else {
+}
+ else {
           if (!current.right) {
             current.right = new TreeNode(data, current)
             break
@@ -366,6 +370,7 @@ class Estructure {
     // Binary Tree Traversals
 
     // InOrder Traversal (Left, Node, Right) | LND
+    // Recorre el árbol en el siguiente orden: izquierda, raíz, derecha.
     inOrder(node = this.root, result = []) {
       if (node) {
         this.inOrder(node.left, result)
