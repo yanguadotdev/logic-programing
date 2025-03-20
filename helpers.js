@@ -5,10 +5,11 @@ export function measureTime(fn) {
     const start = performance.now();
     const result = fn(...args); // Llama a la función original
     const end = performance.now();
-    console.log("\n---------------------------------------")
+    const message = `${fn.name} tardó: ${(end - start).toFixed(4)} ms`
+    console.log("\n", "-".repeat(message.length))
     console.log(result)
-    console.log('+++++++++++++++++++++++++++++++++++++++')
-    console.log(`${fn.name} tardó: ${(end - start).toFixed(4)} ms`);
-    console.log("---------------------------------------\n")
+    console.log('+'.repeat(message.length))
+    console.log(message);
+    console.log("+".repeat(message.length),"\n")
   };
 }
