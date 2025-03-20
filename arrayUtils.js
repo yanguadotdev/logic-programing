@@ -795,8 +795,8 @@ import { measureTime } from "./helpers.js";
       let [nearestLeft, nearestRight] = candidates
       let minDiffLeft = nearestLeft && Math.abs(nearestLeft.val - target)
       let minDiffRight = nearestRight && Math.abs(nearestRight.val - target)
-      return minDiffLeft && minDiffRight 
-        ? minDiffLeft < minDiffRight ? nearestLeft.idx : nearestRight.idx 
+      return minDiffLeft && minDiffRight
+        ? minDiffLeft < minDiffRight ? nearestLeft.idx : nearestRight.idx
         : nearestLeft ? nearestLeft.idx : nearestRight.idx
 
     };
@@ -811,4 +811,56 @@ import { measureTime } from "./helpers.js";
   result = optimizedReplace(A, B);
   console.log(result); // [20, 50, 40, 30, 20]
 
-})()
+});
+
+
+(() => {
+  function commonElementsShow(list1, list2) {
+    const common = []
+    for (let num1 of list1) {
+      for (let num2 of list2) {
+        if (num1 === num2) {
+          common.push(num1)
+        }
+      }
+    }
+
+    return common
+  }
+
+  function optimizedCommonElementsShow(list1, list2) {
+    return [...new Set(list1), ...new Set(list2)]
+    // const list1Set = new Set(list1)
+
+    // const common = []
+    // for (let num of list2) {
+    //   if (list1Set.has(num)) {
+    //     common.push(num)
+    //   }
+    // }
+
+    // return common
+  }
+
+  // example
+  const list1 = [
+    1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+    11, 12, 13, 14, 15, 16, 17, 18,
+    19, 20, 21, 22, 23, 24, 25, 26,
+    27, 28, 29, 30, 31, 32, 33, 34,
+    35, 36, 37, 38, 39, 40, 41, 42,
+  ]
+  const list2 = [
+    3, 4, 5, 6, 7, 8, 9, 10,
+    11, 12, 13, 14, 15, 16,
+    17, 18, 19, 20, 21, 22,
+    23, 24, 25, 26, 27, 28,
+    29, 30, 31, 32, 33, 34, 35,
+    36, 37, 38, 39, 40, 41, 42,
+    43, 44, 45, 46, 47, 48, 49, 50
+  ]
+  const measureCommonElements = measureTime(commonElementsShow)
+  measureCommonElements(list1, list2)
+  const measureOptmizedCommonElements = measureTime(optimizedCommonElementsShow)
+  measureOptmizedCommonElements(list1, list2)
+})();
