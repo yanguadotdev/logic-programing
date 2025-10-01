@@ -354,8 +354,7 @@ class Estructure {
             break
           }
           current = current.left
-}
- else {
+        } else {
           if (!current.right) {
             current.right = new TreeNode(data, current)
             break
@@ -384,6 +383,7 @@ class Estructure {
     }
 
     // PreOrder Traversal (Node, Left, Right) | NLR
+    // Recorre el árbol en el siguiente orden: raíz, izquierda, derecha.
     preOrder(node = this.root, result = []) {
       if (node) {
         result.push(`${node.data}`)
@@ -397,6 +397,7 @@ class Estructure {
     }
 
     // PostOrder Traversal (Left, Right, Node) | LRN
+    // Recorre el árbol en el siguiente orden: izquierda, derecha, raíz.
     postOrder(node = this.root, result = []) {
       if (node) {
         this.postOrder(node.left, result)
@@ -409,6 +410,8 @@ class Estructure {
       }
     }
 
+    // Search
+    // Busca un valor en el árbol binario.
     search(data, node = this.root) {
       if (!node) return false
       if (node.data === data) return true
@@ -469,6 +472,7 @@ class Estructure {
       return node
     }
 
+    // Getting the maximum value
     _findMax(node) {
       if (node.right) {
         return this._findMax(node.right)
@@ -477,6 +481,7 @@ class Estructure {
       return node
     }
 
+    // Get node with value | Busca un valor en el árbol binario.
     _getNodeWithValue(value, currentNode = this.root) {
       if (currentNode) {
         if (currentNode.data === value) return currentNode
@@ -490,6 +495,7 @@ class Estructure {
       return null
     }
 
+    // Get height | Obtiene la altura del árbol.
     height(node = this.root) {
       if (!node) return -1; // Un árbol vacío tiene altura -1
 
@@ -569,8 +575,9 @@ class Estructure {
     };
   }
 
+  console.log('-------------------------------------------')
+  console.log('TRAVERSAL | INORDER |')
+  console.log('\n')
   console.log(JSON.stringify(toObject(tree.root), null, 2));
 
 });
-
-
