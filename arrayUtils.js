@@ -9,7 +9,7 @@ import { measureTime } from "./helpers.js";
 
 
   // Seleccionar un valor aleatorio dentro de un array
-  const randomValue = array[Math.floor(Math.random() * array.length)]
+  const randomValue = array[Math.floor(Math.random() * (array.length - 1))]
   console.log({ randomValue })
 
   console.table(array)
@@ -96,7 +96,7 @@ import { measureTime } from "./helpers.js";
 
 
 (() => {
-  // Esta función recorre una matriz por filas hroizontalmente, de abajo hacia arriba
+  // Esta función recorre una matriz por filas horizontalmente de abajo hacia arriba
   // empezando desde la última columna de la ultima fila.
   //
   // Por ejemplo, para una matriz 3x4:
@@ -167,7 +167,7 @@ import { measureTime } from "./helpers.js";
 
 
 (() => {
-  // Esta función rota una matriz en 90 grados en sentido antihorario.
+  // Esta función realiza la transposicion de una matriz
   //
   // Por ejemplo, para una matriz 3x4:
   // 1, 2, 3,
@@ -211,26 +211,6 @@ import { measureTime } from "./helpers.js";
 });
 
 (() => {
-  const testMatrix = [
-    [1, 2, 3, 4],
-    [5, 6, 7, 8],
-    [9, 10, 11, 12],
-    [13, 14, 15, 16]
-  ];
-
-  console.log("Original Matrix:");
-  console.table(testMatrix);
-
-  const transposed = transposeMatrix(testMatrix);
-  console.log("\nTransposed Matrix:");
-  console.table(transposed);
-
-  const reflected = reflectOverDiagonal(testMatrix);
-  console.log("\nReflected Over Secondary Diagonal:");
-  console.table(reflected);
-});
-
-(() => {
   // Esta función refleja una matriz sobre su diagonal secundaria que va desde su esquina
   // superior derecha hasta su esquina inferior izquierda.
   //
@@ -240,7 +220,7 @@ import { measureTime } from "./helpers.js";
   // [9, 10, 11, 12]
   // [13, 14, 15, 16]
   //
-  // La matriz refleccionada sería:
+  // La matriz reflejada seria:
   // [16,  12,  8, 4]
   // [15,  11, 7, 3]
   // [14,  10, 6, 2]
@@ -417,6 +397,15 @@ import { measureTime } from "./helpers.js";
 });
 
 (() => {
+  // Zigzag traversal of a matrix
+  //
+  // For example, for a matrix 3x4:
+  // 1,  2,  3,  4
+  // 5,  6,  7,  8
+  // 9, 10, 11, 12
+  //
+  // The zigzag traversal would be: 1 2 5 9 6 3 4 7 10 11 8 12
+  //
   function zigzagDiagonalTraversal(matrix) {
     const rows = matrix.length
     const cols = matrix[0].length
@@ -462,7 +451,7 @@ import { measureTime } from "./helpers.js";
     [-9, 10, -11, 12]
   ];
 
-  console.log('zigzag diagonal traversal: ', zigzagDiagonalTraversal(exampleMatrix))
+  console.log('zigzag diagonal traversal: ', zigzagDiagonalTraversal(exampleMatrix)) // 1 -2 5 -9 6 3 -4 7 10 -11 8 12
 });
 
 
@@ -647,18 +636,52 @@ import { measureTime } from "./helpers.js";
   // * ----------------------------------------------------------------------- *
 
   //! TODO Find the closest previous and subsequent values to a target number
+  // Find el mayor valor menor que el target y el menor valor mayor que el target
   function findClosestValues(list, target) {
     list.sort((a, b) => a - b)
 
-    let indexMiddle = Math.floor(list.length / 2)
-    let left = list.slice(0, indexMiddle)
-    let right = list.slice(indexMiddle)
+    let left = 0
+    let right = list.length - 1
+    let pos = list.length // asume que target es mayor que todos los elementos de list
+
+    while (left <= right) {
+      let mid = Math.floor((left + right) / 2)
+      if (list[mid] < target) {
+        left = mid + 1
+      } else {
+        right = mid - 1
+        pos = mid
+      }
+    }
+
+    let leftCandidate = null
+    if (pos > 0) {
+      leftCandidate = list[pos - 1] !== target ? list[pos - 1] : null
+    }
+
+    let rightCandidate = null
+    while (pos < list.length && list[pos] === target) {
+      pos++
+    }
+
+    if (pos < list.length) {
+      rightCandidate = list[pos]
+    }
+
+    return [
+      leftCandidate || '-',
+      target,
+      rightCandidate || '-'
+    ]
 
 
   }
 
   // example
-  findClosestValues(numbers, 5)
+  const listNumbers = [1, 3, 3, 5, 6, 8, 8, 8, 11, 13, 14];
+  const targetNumber = 14
+  console.log(`El mayor numero menor que ${targetNumber} y el menor numero mayor que ${targetNumber}`)
+  console.log(findClosestValues(listNumbers, targetNumber))
 
 
   function binarySearch(arr, target) {
@@ -685,7 +708,7 @@ import { measureTime } from "./helpers.js";
   console.log('binary search: ', binarySearch(arr, 5), 'should be true')
   console.log('binary search: ', binarySearch(arr, 1), 'should be true')
 
-});
+})();
 
 
 (() => {
@@ -705,7 +728,7 @@ import { measureTime } from "./helpers.js";
       .sort((a, b) => a.val - b.val);
 
 
-    // Paso 2: Creamos una función para encontrar el índice más cercano usando búsqueda binaria
+    // Paso 2: Creamos una función para encontrar el índice más cercano
     const closestIndex = (target) => {
       let nearestIndex = 0
       let minimunDifference = Infinity
@@ -863,4 +886,4 @@ import { measureTime } from "./helpers.js";
   measureCommonElements(list1, list2)
   const measureOptmizedCommonElements = measureTime(optimizedCommonElementsShow)
   measureOptmizedCommonElements(list1, list2)
-})();
+});
